@@ -7,7 +7,7 @@ import bcrypt from "bcryptjs";
  */
 export const createStudent = async (req, res) => {
   try {
-    const { name, email, password, rollNo, branch, year } = req.body;
+    const { name, email, password, rollNo, branch, year, studentId } = req.body;
 
     if (!name || !email || !password || !rollNo) {
       return res.status(400).json({ message: "Missing required fields" });
@@ -32,6 +32,7 @@ export const createStudent = async (req, res) => {
       rollNo,
       branch,
       year,
+      studentId,
     });
 
     res.status(201).json({

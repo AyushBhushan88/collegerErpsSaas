@@ -12,6 +12,7 @@ import fileRoutes from "./routes/fileRoutes.js";
 import superAdminRoutes from "./routes/superAdminRoutes.js";
 import errorHandler from "./middleware/errorMiddleware.js";
 import pdfRoutes from "./routes/pdf.routes.js";
+// import superAdminRoutes from "./routes/superAdmin.routes.js";
 
 dotenv.config();
 connectDB();
@@ -28,6 +29,7 @@ app.use("/api/faculty", facultyRoutes);
 app.use("/api/files", fileRoutes);
 app.use("/api/super", superAdminRoutes);
 app.use("/api/pdf", pdfRoutes);
+app.use("/api/superadmin", superAdminRoutes);
 
 app.get("/test", (req, res) => {
   res.send("Server is working!");

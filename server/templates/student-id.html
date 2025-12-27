@@ -4,32 +4,28 @@
     <style>
       body {
         font-family: Arial;
-      }
-      .card {
-        width: 300px;
+        width: 350px;
         border: 2px solid #000;
-        padding: 10px;
+        padding: 15px;
+      }
+      h2 {
         text-align: center;
+        margin-bottom: 10px;
       }
-      .college {
-        font-weight: bold;
-        font-size: 18px;
-      }
-      .photo {
-        width: 80px;
-        height: 80px;
-        border: 1px solid #000;
-        margin: auto;
+      .field {
+        margin: 6px 0;
+        font-size: 14px;
       }
     </style>
   </head>
   <body>
-    <div class="card">
-      <div class="college">{{collegeName}}</div>
-      <div class="photo">PHOTO</div>
-      <p>Name: {{name}}</p>
-      <p>Roll No: {{rollNo}}</p>
-      <p>Course: {{course}}</p>
-    </div>
+    <h2>STUDENT ID CARD</h2>
+
+    <div class="field"><b>Name:</b> {{name}}</div>
+    <div class="field"><b>Student ID:</b> {{studentId}}</div>
+    <div class="field"><b>Roll No:</b> {{rollNo}}</div>
+    <div class="field"><b>Branch:</b> {{branch}}</div>
+    <div class="field"><b>Year:</b> {{year}}</div>
+    <div class="field"><b>Email:</b> {{email}}</div>
   </body>
 </html>
