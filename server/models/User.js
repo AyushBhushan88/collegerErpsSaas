@@ -10,7 +10,11 @@ const userSchema = new mongoose.Schema(
       enum: ["SUPER_ADMIN", "ADMIN", "STUDENT", "FACULTY"],
     },
     college: { type: mongoose.Schema.Types.ObjectId, ref: "College" },
+    rollNo: String,
+    branch: String,
+    year: Number,
   },
+
   { timestamps: true }
 );
 
