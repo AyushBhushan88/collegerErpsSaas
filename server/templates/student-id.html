@@ -2,30 +2,135 @@
 <html>
   <head>
     <style>
-      body {
-        font-family: Arial;
-        width: 350px;
-        border: 2px solid #000;
-        padding: 15px;
+      @page {
+        size: 350px 220px;
+        margin: 0;
       }
-      h2 {
-        text-align: center;
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Roboto, sans-serif;
+        background: #f0f2f5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        -webkit-print-color-adjust: exact;
+      }
+      .card {
+        width: 350px;
+        height: 220px;
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        display: flex;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        border: 1px solid #ddd;
+      }
+      .sidebar {
+        width: 100px;
+        background: #1e3a8a;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 20px;
+        color: white;
+      }
+      .photo-box {
+        width: 70px;
+        height: 80px;
+        background: #e5e7eb;
+        border: 2px solid white;
+        border-radius: 4px;
         margin-bottom: 10px;
       }
-      .field {
-        margin: 6px 0;
+      .main-content {
+        flex: 1;
+        padding: 15px;
+        position: relative;
+      }
+      .university-name {
         font-size: 14px;
+        font-weight: 800;
+        color: #1e3a8a;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+      }
+      .field {
+        margin-bottom: 6px;
+      }
+      .label {
+        font-size: 8px;
+        text-transform: uppercase;
+        color: #6b7280;
+        font-weight: bold;
+        margin-bottom: 1px;
+      }
+      .value {
+        font-size: 11px;
+        font-weight: 600;
+        color: #1f2937;
+      }
+
+      /* QR Code Styling */
+      .qr-container {
+        position: absolute;
+        bottom: 10px;
+        right: 15px;
+        width: 55px;
+        height: 55px;
+      }
+      .qr-container img {
+        width: 100%;
+        height: 100%;
+      }
+
+      .footer-tag {
+        position: absolute;
+        bottom: 10px;
+        left: 15px;
+        font-size: 8px;
+        font-weight: bold;
+        color: #1e3a8a;
+        opacity: 0.5;
       }
     </style>
   </head>
   <body>
-    <h2>STUDENT ID CARD</h2>
+    <div class="card">
+      <div class="sidebar">
+        <div class="photo-box"></div>
+        <div style="font-size: 10px; font-weight: bold">STUDENT</div>
+      </div>
+      <div class="main-content">
+        <div class="university-name">CAMPUS ERP SYSTEM</div>
 
-    <div class="field"><b>Name:</b> {{name}}</div>
-    <div class="field"><b>Student ID:</b> {{studentId}}</div>
-    <div class="field"><b>Roll No:</b> {{rollNo}}</div>
-    <div class="field"><b>Branch:</b> {{branch}}</div>
-    <div class="field"><b>Year:</b> {{year}}</div>
-    <div class="field"><b>Email:</b> {{email}}</div>
+        <div class="field">
+          <div class="label">Name</div>
+          <div class="value">{{name}}</div>
+        </div>
+
+        <div style="display: flex; gap: 20px">
+          <div class="field">
+            <div class="label">Student ID</div>
+            <div class="value">{{studentId}}</div>
+          </div>
+          <div class="field">
+            <div class="label">Roll No</div>
+            <div class="value">{{rollNo}}</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label">Branch & Year</div>
+          <div class="value">{{branch}} - Year {{year}}</div>
+        </div>
+
+        <div class="footer-tag">ACADEMIC SESSION 2024-25</div>
+
+        <div class="qr-container">
+          <img src="{{qrCode}}" alt="QR" />
+        </div>
+      </div>
+    </div>
   </body>
 </html>

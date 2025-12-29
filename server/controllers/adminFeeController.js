@@ -1,24 +1,46 @@
 import User from "../models/User.js";
 import Fee from "../models/Fee.js";
+import Counter from "../models/Counter.js";
+import { ToWords } from "to-words";
+
+const toWords = new ToWords({ currency: true });
 
 export const addFeeRecord = async (req, res) => {
   try {
-    // Find student by studentId string
-    const student = await User.findOne({ studentId: req.body.studentId });
+    const { studentId, semester, amount, paymentMode, paymentDate } = req.body;
+
+    // 1. Get/Update Sequential Receipt No for this College
+    const counter = await Counter.findOneAndUpdate(
+      { college: req.user.college, model: "feeReceipt" },
+      { $inc: { seq: 1 } },
+      { new: true, upsert: true }
+    );
+
+    const currentYear = new Date().getFullYear();
+    const receiptNo = `RCPT/${currentYear}/${counter.seq
+      .toString()
+      .padStart(4, "0")}`;
+
+    // 2. Find student (must belong to same college)
+    const student = await User.findOne({
+      studentId,
+      college: req.user.college,
+    });
     if (!student) return res.status(404).json({ message: "Student not found" });
 
-    // Create Fee record with ObjectId
+    // 3. Create Fee record with GST-ready data
     const fee = await Fee.create({
-      student: student._id, // <-- ObjectId here
+      student: student._id,
       college: req.user.college,
-      receiptNo: req.body.receiptNo,
-      semester: req.body.semester,
-      amount: req.body.amount,
-      paymentMode: req.body.paymentMode,
-      paymentDate: req.body.paymentDate,
+      receiptNo,
+      semester,
+      amount,
+      amountInWords: toWords.convert(amount),
+      paymentMode,
+      paymentDate: paymentDate || Date.now(),
     });
 
-    res.status(201).json(fee);
+    res.status(201).json({ success: true, fee });
   } catch (error) {
     console.error("Add Fee Error:", error);
     res.status(500).json({ message: "Server Error" });

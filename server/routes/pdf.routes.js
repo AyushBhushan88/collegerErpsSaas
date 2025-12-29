@@ -8,7 +8,7 @@ import {
   generateFacultyIdCard,
   generateFeeReceipt,
 } from "../controllers/pdf.controller.js";
-
+import { addFeeRecord } from "../controllers/adminFeeController.js";
 const router = express.Router();
 
 /* ---------- 🎓 STUDENT ID CARD ---------- */
@@ -29,11 +29,20 @@ router.get(
   generateFacultyIdCard
 );
 
-router.get(
-  "/fee-receipt/:receiptNo",
+// routes/fee.routes.js
+router.post(
+  "/add-record",
   protect,
-  allowRoles("STUDENT", "ADMIN", "SUPER_ADMIN"),
+  allowRoles("ADMIN", "SUPER_ADMIN"),
   tenantGuard,
+  addFeeRecord
+);
+
+router.get(
+  "/receipt/:receiptNo(*)",
+  protect,
+  // allowRoles("STUDENT", "ADMIN", "SUPER_ADMIN"),
+  // tenantGuard,
   generateFeeReceipt
 );
 

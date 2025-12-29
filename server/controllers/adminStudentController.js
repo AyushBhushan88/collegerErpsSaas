@@ -32,7 +32,6 @@ export const createStudent = async (req, res) => {
       rollNo,
       branch,
       year,
-      studentId,
     });
 
     res.status(201).json({
