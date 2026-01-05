@@ -14,6 +14,9 @@ import errorHandler from "./middleware/errorMiddleware.js";
 import feeRoutes from "./routes/pdf.routes.js"; // Adjust path as needed
 
 import pdfRoutes from "./routes/pdf.routes.js";
+import attendanceRoutes from "./routes/attendance.routes.js";
+import marksRoutes from "./routes/marks.routes.js";
+
 import cookieParser from "cookie-parser";
 // import superAdminRoutes from "./routes/superAdmin.routes.js";
 
@@ -36,6 +39,10 @@ app.use("/api/pdf", pdfRoutes);
 app.use("/api/superadmin", superAdminRoutes);
 // ... other middlewares
 app.use("/api/fees", feeRoutes);
+
+app.use("/api/attendance", attendanceRoutes);
+
+app.use("/api/marks", marksRoutes);
 
 app.get("/test", (req, res) => {
   res.send("Server is working!");
